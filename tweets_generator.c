@@ -88,25 +88,25 @@ static void *copy_str (void *str)
   return new_str;
 }
 
-/**
- * Check if a str is the end of a line.
- * @param str the string to check
- * @return true if the str is the end of a line, otherwise false.
- */
-static bool is_end_line (void *str)
-{
-  char *char_str = ((char *) str);
-  if (str == NULL)
-  {
-    return false;
-  }
-  int char_len = strlen (char_str);
-  if (char_str[char_len - 1] == LINE_ENDING)
-  {
-    return true;
-  }
-  return false;
-}
+//**
+// * Check if a str is the end of a line.
+// * @param str the string to check
+// * @return true if the str is the end of a line, otherwise false.
+// */
+//static bool is_end_line (void *str)
+//{
+//  char *char_str = ((char *) str);
+//  if (str == NULL)
+//  {
+//    return false;
+//  }
+//  int char_len = strlen (char_str);
+//  if (char_str[char_len - 1] == LINE_ENDING)
+//  {
+//    return true;
+//  }
+//  return false;
+//}
 
 /**
  * Opens a file in read mode.
@@ -174,17 +174,17 @@ static int markov_chain_valid_words (MarkovChain *markov_chain,
   return 1;
 }
 
-/**
- * inserts 0's to the buffers positions in the memory to clear them, so they
- * can be used again.
- * @param word1_buffer first word buffer
- * @param word2_buffer second word buffer
- */
-static void clear_buffers (char *word1_buffer, char *word2_buffer)
-{
-  memset (word1_buffer, 0, MAX_LENGTH_WORD);
-  memset (word2_buffer, 0, MAX_LENGTH_WORD);
-}
+//**
+// * inserts 0's to the buffers positions in the memory to clear them, so they
+// * can be used again.
+// * @param word1_buffer first word buffer
+// * @param word2_buffer second word buffer
+// */
+//static void clear_buffers (char *word1_buffer, char *word2_buffer)
+//{
+//  memset (word1_buffer, 0, MAX_LENGTH_WORD);
+//  memset (word2_buffer, 0, MAX_LENGTH_WORD);
+//}
 
 
 
