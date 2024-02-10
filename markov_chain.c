@@ -246,7 +246,7 @@ int get_random_number (int max_number)
  * @param index index of the node to get
  * @return MarkovNode pointer to the i'th node in the database
  */
-MarkovNode *get_i_node_in_markov_chain (MarkovChain *markov_chain, int index)
+MarkovNode *get_i_node_from_markov_chain (MarkovChain *markov_chain, int index)
 {
   if (markov_chain->database == NULL)
   {
@@ -277,7 +277,7 @@ MarkovNode *get_i_node_in_markov_chain (MarkovChain *markov_chain, int index)
  * @param main_node the node to get the i'th node from
  * @return MarkovNode pointer to the i'th node in the frequencies list
  */
-MarkovNode *get_node_i_from_freq_lst (int random_num, MarkovNode *main_node)
+MarkovNode *get_i_node_from_freq_lst (int random_num, MarkovNode *main_node)
 {
   NextNodeCounter *freq_list = main_node->frequencies_list;
   if (random_num == 0) // if the random number is 0, return the first node
@@ -307,8 +307,8 @@ MarkovNode *get_first_random_node (MarkovChain *markov_chain)
   int size_of_linkedlist = markov_chain->database->size;
   while (true) { // keep going until we find a non-last node
     int random_number = get_random_number (size_of_linkedlist);
-    MarkovNode *markov_node = get_i_node_in_markov_chain (markov_chain,
-                                                          random_number);
+    MarkovNode *markov_node = get_i_node_from_markov_chain (markov_chain,
+                                                            random_number);
     if (markov_node != NULL && !markov_chain->is_last (markov_node->data)) {
       return markov_node;
     }
@@ -323,7 +323,7 @@ MarkovNode *get_first_random_node (MarkovChain *markov_chain)
 MarkovNode *get_next_random_node (MarkovNode *state_struct_ptr)
 {
   int index = get_random_number (state_struct_ptr->frequencies_list_full_size);
-  MarkovNode *random_node = get_node_i_from_freq_lst (index, state_struct_ptr);
+  MarkovNode *random_node = get_i_node_from_freq_lst (index, state_struct_ptr);
   return random_node;
 }
 
