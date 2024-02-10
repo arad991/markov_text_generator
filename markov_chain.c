@@ -167,7 +167,7 @@ bool add_node_to_counter_list(MarkovNode *first_node, MarkovNode
 }
 
 /**
- * Free a MarkovNode memory.
+ * Free a MarkovNode from memory.
  * @param markov_node markov_node to free
  * @param markovChain markov_chain to free from
  */
@@ -243,8 +243,8 @@ int get_random_number (int max_number)
 
 /**
  * Get one random state from the given markov_chain's database.
- * @param markov_chain
- * @return
+ * @param markov_chain markov_chain to get the random state from
+ * @return MarkovNode pointer to the random state from the database
  */
 MarkovNode* get_first_random_node(MarkovChain *markov_chain) {
     if (markov_chain->database == NULL)
