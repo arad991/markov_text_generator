@@ -8,7 +8,7 @@
 #define INVALID_NUM_OF_ARGS_USAGE_MSG "Usage: Invalid number of parameters."
 #define PATH_ERROR_MSG "Error: Invalid file path."
 #define MAX_LENGTH_SENTENCE 1000
-#define MAX_LENGTH_WORD 100
+//#define MAX_LENGTH_WORD 100
 #define NUM_WORDS_TO_READ 4
 #define TEN_BASE 10
 #define SEED_ARG 1
@@ -272,6 +272,7 @@ int main (int argc, char *argv[])
       if (fill_database (file, num_of_words_to_read, markov_chain)
       == FILL_DB_FAILURE)
       {
+        free_markov_chain(&markov_chain);
         return EXIT_FAILURE;
       }
       srand (strtol (argv[SEED_ARG], NULL, TEN_BASE));
