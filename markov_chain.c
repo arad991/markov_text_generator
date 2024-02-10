@@ -240,7 +240,13 @@ int get_random_number (int max_number)
 {
   return rand() % max_number;
 }
-MarkovNode *get_i_node_in_markov_chain (MarkovChain *markov_chain, int i)
+/**
+ * Get the i'th node in the markov chain database.
+ * @param markov_chain markov_chain to get the node from
+ * @param index index of the node to get
+ * @return MarkovNode pointer to the i'th node in the database
+ */
+MarkovNode *get_i_node_in_markov_chain (MarkovChain *markov_chain, int index)
 {
   if (markov_chain->database == NULL)
   {
@@ -248,7 +254,7 @@ MarkovNode *get_i_node_in_markov_chain (MarkovChain *markov_chain, int i)
   }
   if (markov_chain->database->last && markov_chain->database->last->data
       && markov_chain->database->last->data->data &&
-      i == markov_chain->database->size - 1)
+      index == markov_chain->database->size - 1)
   {
     return markov_chain->database->last->data;
   }
@@ -256,7 +262,7 @@ MarkovNode *get_i_node_in_markov_chain (MarkovChain *markov_chain, int i)
   int j = 0;
   while (curr != markov_chain->database->last)
   {
-    if (j == i)
+    if (j == index) // meaning we found the i'th node
     {
       return curr->data;
     }
@@ -265,89 +271,61 @@ MarkovNode *get_i_node_in_markov_chain (MarkovChain *markov_chain, int i)
   }
   return NULL;
 }
+/**
+ * Gets the i'th node from the frequencies list of the main_node.
+ * @param random_num index of the node to get
+ * @param main_node the node to get the i'th node from
+ * @return MarkovNode pointer to the i'th node in the frequencies list
+ */
 MarkovNode *get_node_i_from_freq_lst (int random_num, MarkovNode *main_node)
 {
-  NextNodeCounter *freq_lst = main_node->frequencies_list;
-  if (random_num == 0)
+  NextNodeCounter *freq_list = main_node->frequencies_list;
+  if (random_num == 0) // if the random number is 0, return the first node
   {
-    return freq_lst->markov_node;
+    return freq_list->markov_node;
   }
-  int j = freq_lst->frequency;
-  while (j <= random_num)
+  int index = freq_list->frequency;
+  while (index <= random_num) // keep going until we find the i'th node
   {
-    freq_lst++;
-    j += freq_lst->frequency;
+    freq_list++;
+    index += freq_list->frequency;
   }
-  return freq_lst->markov_node;
+  return freq_list->markov_node;
 }
+
+/**
+// * Get one random state from the given markov_chain's database.
+// * @param markov_chain markov_chain to get the random state from
+// * @return MarkovNode pointer to the random state from the database
+// */
 MarkovNode *get_first_random_node (MarkovChain *markov_chain)
 {
   if (markov_chain->database == NULL)
   {
     return NULL;
   }
-  int lst_size = markov_chain->database->size;
-  while (true)
-  {
-    int random_number = get_random_number (lst_size);
+  int size_of_linkedlist = markov_chain->database->size;
+  while (true) { // keep going until we find a non-last node
+    int random_number = get_random_number (size_of_linkedlist);
     MarkovNode *markov_node = get_i_node_in_markov_chain (markov_chain,
                                                           random_number);
-    if (markov_node != NULL && !markov_chain->is_last (markov_node->data))
-    {
+    if (markov_node != NULL && !markov_chain->is_last (markov_node->data)) {
       return markov_node;
     }
   }
 }
-//**
-// * Get one random state from the given markov_chain's database.
-// * @param markov_chain markov_chain to get the random state from
-// * @return MarkovNode pointer to the random state from the database
-// */
-//MarkovNode* get_first_random_node(MarkovChain *markov_chain) {
-//    if (markov_chain->database == NULL)
-//    {
-//        return NULL;
-//    }
-//    while(true)
-//    {
-//      int random_index = get_random_number (markov_chain->database->size);
-//      Node *curr = markov_chain->database->first;
-//      for (int i = 0; i < random_index; i++)
-//      {
-//        curr = curr->next;
-//      }
-//      if (curr != NULL && !markov_chain->is_last (curr->data))
-//      {
-//        return curr->data;
-//      }
-//    }
-//}
+
+/**
+ * Choose randomly the next state, depend on it's occurrence frequency.
+ * @param state_struct_ptr MarkovNode to choose from
+ * @return MarkovNode of the chosen state
+ */
 MarkovNode *get_next_random_node (MarkovNode *state_struct_ptr)
 {
-  int i = get_random_number (state_struct_ptr->frequencies_list_full_size);
-  MarkovNode *chosen = get_node_i_from_freq_lst (i, state_struct_ptr);
-  return chosen;
+  int index = get_random_number (state_struct_ptr->frequencies_list_full_size);
+  MarkovNode *random_node = get_node_i_from_freq_lst (index, state_struct_ptr);
+  return random_node;
 }
-//**
-// * Choose randomly the next state, depend on it's occurrence frequency.
-// * @param state_struct_ptr MarkovNode to choose from
-// * @return MarkovNode of the chosen state
-// */
-//MarkovNode* get_next_random_node(MarkovNode *state_struct_ptr){
-//  int random_number = get_random_number (
-//      state_struct_ptr->frequencies_list_full_size);
-//  NextNodeCounter *freq_lst = state_struct_ptr->frequencies_list;
-//  if(random_number == 0){
-//    return freq_lst->markov_node;
-//  }
-//  int current_index = freq_lst->frequency;
-//  while(current_index <= random_number){
-//    freq_lst++;
-//    current_index+= freq_lst->frequency;
-//  }
-//  MarkovNode *randomized_markov_node = freq_lst->markov_node;
-//  return randomized_markov_node;
-//}
 
 /**
  * Receive markov_chain, generate and print random sentence out of it. The
