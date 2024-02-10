@@ -123,6 +123,11 @@ static FILE *open_file (char path_in[])
   return file;
 }
 
+static void free_str (void *str)
+{
+  free (str);
+}
+
 /**
  * Creates a new markov chain.
  * @return a pointer to the new markov chain
@@ -134,7 +139,7 @@ static MarkovChain *create_new_markov_chain ()
   {
     return NULL;
   }
-  *markov_chain = (MarkovChain) {NULL, &print_str, &strcmp_own, &free,
+  *markov_chain = (MarkovChain) {NULL, &print_str, &strcmp_own, &free_str ,
                                  &copy_str, &is_end_of_sentence};
   return markov_chain;
 }
@@ -272,7 +277,6 @@ int main (int argc, char *argv[])
       if (fill_database (file, num_of_words_to_read, markov_chain)
       == FILL_DB_FAILURE)
       {
-        free_markov_chain(&markov_chain);
         return EXIT_FAILURE;
       }
       srand (strtol (argv[SEED_ARG], NULL, TEN_BASE));

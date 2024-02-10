@@ -136,4 +136,4 @@ Node* get_node_from_database(MarkovChain *markov_chain, void *data_ptr);
  */
 Node* add_to_database(MarkovChain *markov_chain, void *data_ptr);
 
-#endif /* MARKOV_CHAIN_H */
+#endif /* _MARKOV_CHAIN_H */
