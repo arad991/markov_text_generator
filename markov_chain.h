@@ -58,7 +58,8 @@ typedef struct MarkovChain {
     // returns void.
     free_data free_data;
 
-    // a pointer to a function that  gets a pointer of generic data type and returns a newly allocated copy of it
+    // a pointer to a function that  gets a pointer of generic
+    // data type and returns a newly allocated copy of it
     // returns a generic pointer.
     copy_func copy_func;
 

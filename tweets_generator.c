@@ -267,7 +267,8 @@ int main (int argc, char *argv[])
       {
         num_of_words_to_read = strtol (argv[NUM_WORDS_TO_READ], NULL, TEN_BASE);
       }
-      if (fill_database (file, num_of_words_to_read, markov_chain) == FILL_DB_FAILURE)
+      if (fill_database (file, num_of_words_to_read, markov_chain)
+      == FILL_DB_FAILURE)
       {
         return EXIT_FAILURE;
       }

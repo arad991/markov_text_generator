@@ -56,7 +56,8 @@ Node* get_node_from_database(MarkovChain *markov_chain, void *data_ptr) {
   // if they are equal.
   if (markov_chain->database->last && markov_chain->database->last->data &&
       markov_chain->database->last->data->data &&
-      markov_chain->comp_func (markov_chain->database->last->data->data, data_ptr)
+      markov_chain->comp_func (markov_chain->database->last->data->data,
+                               data_ptr)
       == 0)
   {
     return markov_chain->database->last;
