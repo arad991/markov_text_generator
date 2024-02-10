@@ -266,7 +266,8 @@ int main (int argc, char *argv[])
       int num_of_words_to_read = 0;
       if (argv[NUM_WORDS_TO_READ] != NULL)
       {
-        num_of_words_to_read = strtol (argv[NUM_WORDS_TO_READ], NULL, TEN_BASE);
+        num_of_words_to_read = strtol (
+            argv[NUM_WORDS_TO_READ], NULL, TEN_BASE);
       }
       if (fill_database (file, num_of_words_to_read, markov_chain)
       == FILL_DB_FAILURE)
@@ -274,7 +275,8 @@ int main (int argc, char *argv[])
         return EXIT_FAILURE;
       }
       srand (strtol (argv[SEED_ARG], NULL, TEN_BASE));
-      int num_tweets = strtol (argv[NUM_TWEETS_TO_CREATE_ARG], NULL, TEN_BASE);
+      int num_tweets = strtol (
+          argv[NUM_TWEETS_TO_CREATE_ARG], NULL, TEN_BASE);
       print_tweets (num_tweets, markov_chain);
       free_markov_chain(&markov_chain);
     }
