@@ -207,10 +207,7 @@ void free_linked_list (LinkedList **linked_list, MarkovChain* markovChain)
   while (curr != NULL)
   {
     Node *tmp = curr;
-    if (curr != NULL)
-    {
-      curr = curr->next;
-    }
+    curr = curr->next;
     free_markov_node (&tmp->data, markovChain);
     free (tmp);
   }
