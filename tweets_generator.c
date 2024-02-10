@@ -123,6 +123,10 @@ static FILE *open_file (char path_in[])
   return file;
 }
 
+/**
+ * Frees a str from memory.
+ * @param str the str to free from memory
+ */
 static void free_str (void *str)
 {
   free (str);
