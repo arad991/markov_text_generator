@@ -48,13 +48,15 @@ typedef struct MarkovChain {
     // returns void.
     print_func print_func;
 
-    // pointer to a func that gets 2 pointers of generic data type(same one) and compare between them */
+    // pointer to a func that gets 2 pointers of generic data type(same one)
+    // and compare between them */
     // returns: - a positive value if the first is bigger
     //          - a negative value if the second is bigger
     //          - 0 if equal
     comp_func comp_func;
 
-    // a pointer to a function that gets a pointer of generic data type and frees it.
+    // a pointer to a function that gets a pointer of
+    // generic data type and frees it.
     // returns void.
     free_data free_data;
 
@@ -63,7 +65,8 @@ typedef struct MarkovChain {
     // returns a generic pointer.
     copy_func copy_func;
 
-    //  a pointer to function that gets a pointer of generic data type and returns:
+    //  a pointer to function that gets a pointer of generic
+    //  data type and returns:
     //      - true if it's the last state.
     //      - false otherwise.
     is_last is_last;
@@ -87,7 +90,8 @@ MarkovNode* get_next_random_node(MarkovNode *state_struct_ptr);
  * Receive markov_chain, generate and print random sentence out of it. The
  * sentence most have at least 2 words in it.
  * @param markov_chain
- * @param first_node markov_node to start with, if NULL- choose a random markov_node
+ * @param first_node markov_node to start with, if NULL-
+ * choose a random markov_node
  * @param  max_length maximum length of chain to generate
  */
 void generate_random_sequence(MarkovChain *markov_chain, MarkovNode *
@@ -112,7 +116,8 @@ bool add_node_to_counter_list(MarkovNode *first_node, MarkovNode
 *second_node, MarkovChain *markov_chain);
 
 /**
-* Check if data_ptr is in database. If so, return the markov_node wrapping it in
+* Check if data_ptr is in database. If so,
+ * return the markov_node wrapping it in
  * the markov_chain, otherwise return NULL.
  * @param markov_chain the chain to look in its database
  * @param data_ptr the state to look for

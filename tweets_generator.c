@@ -226,7 +226,8 @@ static int fill_database (FILE *fp, int words_to_read, MarkovChain
         {
           return 1;
         }
-        if (!add_node_to_counter_list(prev_node->data, node->data, markov_chain))
+        if (!add_node_to_counter_list(prev_node->data, node->data,
+                                      markov_chain))
         {
           free_markov_chain(&markov_chain);
           return 1;
